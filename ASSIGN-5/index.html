@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Responsive Cards | Quad AI</title>
+
+<style>
+  /* =========================================================
+     Responsive card layout - everything is in this one file.
+     Desktop : 3 cards per row
+     Tablet  : 2 cards per row
+     Mobile  : 1 card per row
+     ========================================================= */
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #050505;
+    color: #f5f5f5;
+    line-height: 1.6;
+    padding: 40px 20px 70px;
+  }
+
+  .page-title { text-align: center; font-size: 30px; margin-bottom: 6px; }
+  .page-sub   { text-align: center; color: #a3a3a3; margin-bottom: 26px; }
+
+  /* badge that shows which breakpoint is active */
+  .layout-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 34px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: #1b2100;
+    color: #d7ff00;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .layout-badge::after { content: "Mobile: 1 card per row"; }
+
+  /* ---------- card container ---------- */
+  .card-container {
+    display: grid;
+    grid-template-columns: 1fr;   /* mobile first: one column */
+    gap: 24px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  /* ---------- one card ---------- */
+  .card {
+    background: #111;
+    border: 1px solid #303303;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 14px rgba(215, 255, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    border-color: #d7ff00;
+    box-shadow: 0 16px 30px rgba(215, 255, 0, 0.16);
+  }
+
+  .card-image { aspect-ratio: 3 / 4; overflow: hidden; background: #11141a; }
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+  }
+  .card:hover .card-image img { transform: scale(1.06); }
+
+  .card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+  .card-body h2 { font-size: 19px; color: #d7ff00; margin-bottom: 8px; }
+  .card-body p  { font-size: 15px; color: #c5c5c5; margin-bottom: 12px; }
+
+  /* the extra text that appears after clicking Read More */
+  .more-text {
+    font-size: 15px;
+    color: #c5c5c5;
+    margin-bottom: 14px;
+    padding-left: 12px;
+    border-left: 3px solid #d7ff00;
+  }
+  .more-text[hidden] { display: none; }
+
+  .read-more {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #d7ff00;
+    color: #090909;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.15s ease;
+  }
+  .read-more:hover { background: #efff80; transform: translateY(-1px); }
+
+  /* =========================================================
+     MEDIA QUERIES
+     ========================================================= */
+
+  /* Tablet: 2 cards per row */
+  @media (min-width: 768px) {
+    .card-container { grid-template-columns: repeat(2, 1fr); }
+    .layout-badge::after { content: "Tablet: 2 cards per row"; }
+  }
+
+  /* Desktop: 3 cards per row */
+  @media (min-width: 1024px) {
+    .card-container { grid-template-columns: repeat(3, 1fr); }
+    .layout-badge::after { content: "Desktop: 3 cards per row"; }
+  }
+</style>
+</head>
+
+<body>
+
+  <h1 class="page-title">Featured Characters</h1>
+  <p class="page-sub">Resize the window to see the layout change.</p>
+
+  <span class="layout-badge"></span>
+
+  <div class="card-container">
+
+    <!-- ---------- Card 1 ---------- -->
+    <article class="card">
+      <div class="card-image">
+<img src="images.jpeg" alt="Doctor Doom" />
+      </div>
+      <div class="card-body">
+        <h2>Doctor Doom</h2>
+        <p>Victor Von Doom, the armoured ruler of Latveria. A brilliant scientist and sorcerer who
+           believes he alone should run the world.</p>
+        <p class="more-text" hidden>
+          After a failed experiment scarred his face, Victor built the armour and the mask that made
+          him Doctor Doom. He rules Latveria with an iron hand, matches Reed Richards in science, and
+          has taken on the Fantastic Four, the Avengers and Doctor Strange. His weakness is the same
+          as his strength: he will never accept that someone else knows better.
+        </p>
+        <button class="read-more" type="button">Read More</button>
+      </div>
+    </article>
+
+    <!-- ---------- Card 2 ---------- -->
+    <article class="card">
+      <div class="card-image">
+<img src="images (1).jpeg" alt="Thor" />
+      </div>
+      <div class="card-body">
+        <h2>Thor</h2>
+        <p>The Asgardian god of thunder, son of Odin. He wields the hammer Mjolnir, calls down
+           lightning and protects Earth as a founding Avenger.</p>
+        <p class="more-text" hidden>
+          Thor Odinson was banished to Earth to teach him humility, and it worked. Only someone worthy
+          can lift Mjolnir, and that worthiness is the whole point of the character: strength is easy,
+          restraint is not. He has lost the hammer, lost an eye and lost Asgard itself, and still shows
+          up first when the fight starts.
+        </p>
+        <button class="read-more" type="button">Read More</button>
+      </div>
+    </article>
+
+    <!-- ---------- Card 3 ---------- -->
+    <article class="card">
+      <div class="card-image">
+<img src="images (2).jpeg" alt="Captain America" />
+      </div>
+      <div class="card-body">
+        <h2>Captain America</h2>
+        <p>Steve Rogers, a skinny kid from Brooklyn turned super-soldier. He carries an
+           indestructible shield and stands for doing what is right.</p>
+        <p class="more-text" hidden>
+          Steve Rogers was rejected by the army again and again before the super-soldier serum gave him
+          the body to match the person he already was. The shield is vibranium, but the character is
+          about judgement: he will stand against his own government when it is wrong. That is why he
+          leads the Avengers rather than simply fights beside them.
+        </p>
+        <button class="read-more" type="button">Read More</button>
+      </div>
+    </article>
+
+  </div>
+
+  <script>
+    // Show or hide the extra description under each card
+    document.querySelectorAll('.read-more').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var extra = button.parentElement.querySelector('.more-text');
+        var isHidden = extra.hasAttribute('hidden');
+
+        if (isHidden) {
+          extra.removeAttribute('hidden');
+          button.textContent = 'Show less';
+        } else {
+          extra.setAttribute('hidden', '');
+          button.textContent = 'Read More';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
