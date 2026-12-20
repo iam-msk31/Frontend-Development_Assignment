@@ -1,0 +1,273 @@
+/* ---------- Basic reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2430;
+  background: #f5f7fb;
+  line-height: 1.6;
+}
+
+/* ---------- Navbar (Flexbox) ---------- */
+.navbar {
+  display: flex;                    /* Flexbox layout */
+  align-items: center;              /* vertically align every item */
+  justify-content: space-between;   /* logo left | links center | button right */
+  gap: 24px;
+  padding: 14px 40px;
+  background: #ffffff;
+  border-bottom: 1px solid #e3e7ef;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* ---------- Logo (left) ---------- */
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #8c1c33;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.navbar .logo img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+
+/* ---------- Logo text (college name) ---------- */
+.navbar .logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.navbar .logo-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #8c1c33;
+}
+
+.navbar .logo-sub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+/* ---------- Links (center) ---------- */
+.navbar nav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+
+.navbar nav ul {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.navbar nav a {
+  position: relative;
+  text-decoration: none;
+  color: #3d4657;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 6px 2px;
+  transition: color 0.25s ease;
+}
+
+/* hover effect: colour change + underline that slides in */
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: #8c1c33;
+  transition: width 0.25s ease;
+}
+
+.navbar nav a:hover {
+  color: #8c1c33;
+}
+
+.navbar nav a:hover::after,
+.navbar nav a.active::after {
+  width: 100%;
+}
+
+.navbar nav a.active {
+  color: #8c1c33;
+}
+
+/* ---------- Login button (right) ---------- */
+.navbar .login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #8c1c33;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.navbar .login-btn:hover {
+  background: #6f1528;
+  transform: translateY(-1px);
+}
+
+/* ---------- Page content ---------- */
+.hero {
+  max-width: 900px;
+  margin: 70px auto;
+  padding: 0 24px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 14px;
+  color: #1f2430;
+}
+
+.hero p {
+  font-size: 17px;
+  color: #4b5464;
+  margin-bottom: 12px;
+}
+
+.hero .tag {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fbe9ed;
+  color: #8c1c33;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+
+/* ---------- Character cards ---------- */
+.characters {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  padding: 0 24px;
+}
+
+.characters h2 {
+  font-size: 28px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.characters .section-sub {
+  text-align: center;
+  color: #6b7280;
+  margin-bottom: 30px;
+}
+
+/* the row of cards is itself a flex container */
+.character-grid {
+  display: flex;
+  gap: 26px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.character-card {
+  flex: 1 1 280px;
+  max-width: 330px;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e3e7ef;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* hover effect on the card */
+.character-card:hover {
+  transform: translateY(-8px);
+  border-color: #8c1c33;
+  box-shadow: 0 16px 30px rgba(140, 28, 51, 0.18);
+}
+
+.character-img {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #11141a;
+}
+
+.character-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+/* hover effect on the picture: zoom in and brighten */
+.character-card:hover .character-img img {
+  transform: scale(1.08);
+  filter: brightness(1.08);
+}
+
+.character-info {
+  padding: 18px 20px 22px;
+}
+
+.character-info h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+  color: #8c1c33;
+}
+
+.character-info p {
+  font-size: 15px;
+  color: #4b5464;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 14px 20px;
+  }
+
+  .navbar nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .navbar nav ul {
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

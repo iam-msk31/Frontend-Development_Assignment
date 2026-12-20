@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Quad AI, School of Technology</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== Navbar (Flexbox) - same as page 1 ===== -->
+  <header class="navbar">
+    <!-- Logo on the left -->
+    <a class="logo" href="index.html">
+      <img src="logo.jpg" alt="College logo" />
+      <span class="logo-text">
+        <span class="logo-name">Quad AI</span>
+        <span class="logo-sub">School of Technology</span>
+      </span>
+    </a>
+
+    <!-- Links in the center -->
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="about.html">About</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Login button on the right -->
+    <a class="login-btn" href="#">Login</a>
+  </header>
+
+  <!-- ===== Page 2 content ===== -->
+  <main class="hero">
+    <span class="tag">Page 2 of 2</span>
+    <h1>About Our College</h1>
+    <p>
+      This is the About page. It reuses the same Flexbox navigation bar, so
+      both pages stay consistent, with only the active link changing.
+    </p>
+    <p>
+      The navbar uses <strong>display: flex</strong> with
+      <strong>align-items: center</strong> to line the logo, the links and the
+      Login button up vertically, and <strong>justify-content: space-between</strong>
+      to push the logo left, the links to the centre and the button to the right.
+    </p>
+  </main>
+
+
+  <!-- ===== Character cards with hover effect ===== -->
+  <section class="characters">
+    <h2>Featured Characters</h2>
+    <p class="section-sub">Hover over a card to see the effect.</p>
+
+    <div class="character-grid">
+
+      <article class="character-card">
+        <div class="character-img">
+          <img src="images.jpeg" alt="Doctor Doom" />
+        </div>
+        <div class="character-info">
+          <h3>Doctor Doom</h3>
+          <p>Victor Von Doom, the armoured ruler of Latveria. A brilliant scientist and sorcerer who
+             believes he alone should run the world, and one of the Fantastic Four's oldest enemies.</p>
+        </div>
+      </article>
+
+      <article class="character-card">
+        <div class="character-img">
+          <img src="images (1).jpeg" alt="Thor" />
+        </div>
+        <div class="character-info">
+          <h3>Thor</h3>
+          <p>The Asgardian god of thunder, son of Odin. He wields the hammer Mjolnir, calls down
+             lightning, and protects both Asgard and Earth as a founding member of the Avengers.</p>
+        </div>
+      </article>
+
+      <article class="character-card">
+        <div class="character-img">
+          <img src="images (2).jpeg" alt="Captain America" />
+        </div>
+        <div class="character-info">
+          <h3>Captain America</h3>
+          <p>Steve Rogers, a skinny kid from Brooklyn turned super-soldier. He carries an
+             indestructible shield and stands for the same thing he always has: doing what is right.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</body>
+</html>
